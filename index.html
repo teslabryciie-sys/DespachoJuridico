@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despacho Jurídico Rendón Ruíz</title>
+    <style>
+        :root {
+            --bg-dark: #070d19;
+            --card-bg: #0f1c3f;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f3e5ab;
+            --text-white: #ffffff;
+            --text-gray: #94a3b8;
+            --whatsapp-green: #10b981;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 950px;
+            background: linear-gradient(145deg, #0b1531, #060b17);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            margin: 20px 0;
+        }
+        /* Header / Barra superior */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .brand-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--text-white);
+        }
+        .brand-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+        .btn-asesoria {
+            background: linear-gradient(135deg, #d4af37, #aa8c2c);
+            color: #000;
+            padding: 9px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: filter 0.2s;
+        }
+        .btn-asesoria:hover {
+            filter: brightness(1.1);
+        }
+        /* Tarjeta Hero Central */
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 30px;
+            align-items: center;
+        }
+        @media(max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .hero-text h1 {
+            font-size: 1.8rem;
+            line-height: 1.25;
+            margin-bottom: 18px;
+            color: var(--text-white);
+            font-weight: 700;
+        }
+        .hero-text h1 span {
+            color: var(--accent-gold);
+        }
+        .hero-text p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        .btn-whatsapp-outline {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--text-white);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-whatsapp-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        /* Imagen del abogado */
+        .hero-image-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-image-container img {
+            width: 100%;
+            max-width: 260px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        /* Sección de Servicios detallados (con los detalles de la foto) */
+        .services-section {
+            background: rgba(15, 28, 63, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        .services-intro {
+            font-size: 0.98rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .divider-ornament {
+            text-align: center;
+            color: var(--accent-gold);
+            margin: 15px 0 25px 0;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        .service-category {
+            margin-bottom: 25px;
+        }
+        .service-category:last-child {
+            margin-bottom: 0;
+        }
+        .service-category h2 {
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 6px;
+        }
+        .service-list {
+            list-style: none;
+            padding-left: 5px;
+        }
+        .service-list li {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 18px;
+            line-height: 1.4;
+        }
+        .service-list li::before {
+            content: "▪▪";
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+            font-size: 0.7rem;
+            top: 1px;
+        }
+        /* Barra inferior verde de consulta */
+        .consult-bar {
+            background: linear-gradient(90deg, #064e3b, #047857);
+            border: 1px solid #059669;
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .consult-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #ecfdf5;
+        }
+        .consult-phone {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Header superior -->
+        <header class="top-header">
+            <div>
+                <div class="brand-title">RENDÓN RUÍZ</div>
+                <div class="brand-subtitle">Despacho Jurídico & Abogados</div>
+            </div>
+            <a href="https://wa.me/522223572477?text=Hola,%20deseo%20agendar%20una%20asesoría%20jurídica." class="btn-asesoria" target="_blank">Agendar Asesoría</a>
+        </header>
+
+        <!-- Tarjeta Hero Central -->
+        <div class="hero-card">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>Excelencia, Ética y <span>Representación Jurídica de Alto Nivel</span></h1>
+                    <p>Brindamos soluciones legales integrales y estratégicas para proteger su patrimonio, su familia y el desarrollo seguro de su empresa con rigor profesional absoluto.</p>
+                    <a href="https://wa.me/522223572477?text=Hola,%20deseo%20contactar%20por%20WhatsApp%20para%20una%20consulta." class="btn-whatsapp-outline" target="_blank">Contactar por WhatsApp</a>
+                </div>
+                <div class="hero-image-container">
+                    <!-- Guarda tu foto como 'abogado.jpg' -->
+                    <img src="abogado.jpg" alt="Lic. Rendón Ruíz">
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección detallada de Servicios (extraída de tu imagen) -->
+        <div class="services-section">
+            <p class="services-intro">El despacho Jurídico Rendón Ruiz Abogado te ofrece servicios de orientación legal y empresarial; así mismo, representación postulante en materia:</p>
+            <div class="divider-ornament">─── ❖ ───</div>
+
+            <!-- Civil -->
+            <div class="service-category">
+                <h2>Civil:</h2>
+                <ul class="service-list">
+                    <li>Gestión de demandas civiles, derechos de propiedad y asuntos de familia.</li>
+                    <li>Asesoría en derecho de inmigración, gestionando visados.</li>
+                </ul>
+            </div>
+
+            <br>
+
+            <!-- Mercantil -->
+            <div class="service-category">
+                <h2>Mercantil:</h2>
+                <ul class="service-list">
+                    <li>Apoyo en el ámbito comercial y empresarial.</li>
+                    <li>Asesoramiento laboral, incluyendo contrataciones y despidos.</li>
+                    <li>Apoyo en la creación de empresas y estructuración societaria.</li>
+                    <li>Asesoría en derecho comercial, incluyendo acuerdos de distribución y franquicia.</li>
+                    <li>Gestión de la propiedad intelectual, como patentes y marcas.</li>
+                    <li>Asesoramiento en cumplimiento normativo y gestión de riesgos legales.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Barra inferior verde de consulta -->
+        <div class="consult-bar">
+            <div class="consult-left">
+                <span>💬</span> Consulta Directa con el Especialista
+            </div>
+            <a href="https://wa.me/522223572477" class="consult-phone" target="_blank">+52 222 357 2477</a>
+        </div>
+    </div>
+
+</body>
+</html>
